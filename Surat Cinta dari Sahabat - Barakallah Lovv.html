@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surat Cinta dari Sahabat - Barakallah Lovv ✨</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Dancing Script, Playfair Display, & Quicksand -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Font Families */
+        .font-script { font-family: 'Dancing Script', cursive; }
+        .font-serif-elegant { font-family: 'Playfair Display', serif; }
+        .font-body { font-family: 'Quicksand', sans-serif; }
+
+        /* Background Gradient & Smooth Transitions */
+        body {
+            background: linear-gradient(135deg, #FFF0F5 0%, #FCE4EC 40%, #F8BBD0 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #5D3A46;
+        }
+
+        /* Floating Petals Canvas/Container */
+        .petal {
+            position: fixed;
+            top: -10%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.8;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0vh) rotate(0deg) translateX(0px);
+                opacity: 0;
+            }
+            10% { opacity: 0.85; }
+            90% { opacity: 0.85; }
+            100% {
+                transform: translateY(115vh) rotate(360deg) translateX(40px);
+                opacity: 0;
+            }
+        }
+
+        /* Gentle Float Animation for Envelope */
+        .float-slow {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+
+        /* Heartbeat Pulse for Wax Seal */
+        .seal-pulse {
+            animation: sealPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes sealPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 4px 15px rgba(233, 30, 99, 0.35); }
+            50% { transform: translate(-50%, -50%) scale(1.08); box-shadow: 0 6px 22px rgba(233, 30, 99, 0.55); }
+        }
+
+        /* Envelope 3D Structure */
+        .envelope-wrapper {
+            perspective: 1200px;
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .envelope {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            background: #F48FB1;
+            border-radius: 0 0 16px 16px;
+            box-shadow: 0 20px 45px rgba(194, 24, 91, 0.22);
+            cursor: pointer;
+        }
+
+        @media (min-width: 640px) {
+            .envelope {
+                width: 380px;
+                height: 250px;
+            }
+        }
+
+        /* Envelope Back Inner */
+        .envelope-inner {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, #F06292 0%, #EC407A 100%);
+            border-radius: 0 0 16px 16px;
+            z-index: 1;
+        }
+
+        /* Envelope Side & Bottom Flaps */
+        .envelope-front {
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        .envelope-front::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            border-left: 160px solid #FCE4EC;
+            border-right: 160px solid #F8BBD0;
+            border-top: 110px solid transparent;
+            border-bottom: 110px solid #FADADD;
+            border-radius: 0 0 16px 16px;
+        }
+
+        @media (min-width: 640px) {
+            .envelope-front::before {
+                border-left: 190px solid #FCE4EC;
+                border-right: 190px solid #F8BBD0;
+                border-top: 125px solid transparent;
+                border-bottom: 125px solid #FADADD;
+            }
+        }
+
+        /* Envelope Top Flap */
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 125px solid #F8BBD0;
+            transform-origin: top center;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.3s ease;
+            z-index: 5;
+            filter: drop-shadow(0 4px 6px rgba(136, 14, 79, 0.12));
+        }
+
+        @media (min-width: 640px) {
+            .envelope-flap {
+                border-left: 190px solid transparent;
+                border-right: 190px solid transparent;
+                border-top: 145px solid #F8BBD0;
+            }
+        }
+
+        .envelope-wrapper.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        /* Letter Preview Inside Envelope */
+        .envelope-letter {
+            position: absolute;
+            left: 16px;
+            right: 16px;
+            bottom: 12px;
+            height: 170px;
+            background: #FFF9FB;
+            border: 1.5px solid #D4AF37;
+            border-radius: 12px;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .envelope-wrapper.open .envelope-letter {
+            transform: translateY(-95px);
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1.5px solid rgba(212, 175, 55, 0.55);
+            box-shadow: 0 25px 60px rgba(233, 30, 99, 0.16), inset 0 0 30px rgba(255, 240, 245, 0.9);
+        }
+
+        /* Sequential Fade In Text */
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Confetti Burst Particles */
+        .confetti {
+            position: fixed;
+            z-index: 50;
+            pointer-events: none;
+            animation: confettiBurst 1.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        @keyframes confettiBurst {
+            0% {
+                transform: translate(0, 0) scale(0.5) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(1.1) rotate(var(--rot));
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="font-body relative flex flex-col items-center justify-center p-4 sm:p-6">
+
+    <!-- Floating Music Toggle Button (Top Right) -->
+    <div class="fixed top-4 right-4 z-40">
+        <button id="musicToggleBtn" onclick="toggleMusic()"
+            class="flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 backdrop-blur-md border border-[#D4AF37]/60 text-[#AD1457] text-xs sm:text-sm font-semibold shadow-md hover:bg-[#FCE4EC] active:scale-95 transition-all cursor-pointer">
+            <span id="musicIcon">🎵</span>
+            <span id="musicText">Putar Musik</span>
+        </button>
+    </div>
+
+    <!-- Container for ambient falling petals -->
+    <div id="petalsContainer" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+    <!-- Main App Container -->
+    <main class="relative z-10 w-full max-w-lg flex flex-col items-center justify-center min-h-[85vh]">
+
+        <!-- SCREEN 1: Envelope Initial Screen -->
+        <section id="envelopeScreen" class="flex flex-col items-center text-center w-full transition-all duration-700">
+            <div class="mb-6">
+                <p class="text-xs sm:text-sm uppercase tracking-[0.25em] text-[#AD1457] font-semibold mb-1">
+                    Surat kecil dari sahabatmu
+                </p>
+                <h1 class="font-script text-4xl sm:text-5xl text-[#C2185B] drop-shadow-sm">
+                    Untukmu, Lovv ✨
+                </h1>
+            </div>
+
+            <!-- Interactive 3D Envelope -->
+            <div id="envelopeWrapper" class="envelope-wrapper float-slow my-4" onclick="openSurprise()">
+                <div class="envelope">
+                    <div class="envelope-inner"></div>
+                    <!-- Inside Letter Peek -->
+                    <div class="envelope-letter">
+                        <span class="font-script text-2xl text-[#C2185B]">Barakallah lovv</span>
+                        <span class="text-xs text-[#880E4F] mt-1 tracking-wide">Untukmu yang paling hebat 🤍</span>
+                    </div>
+                    <!-- Front Fold -->
+                    <div class="envelope-front"></div>
+                    <!-- Top Animated Flap -->
+                    <div class="envelope-flap"></div>
+                    <!-- Heart Wax Seal -->
+                    <div id="waxSeal"
+                        class="seal-pulse absolute top-[54%] left-1/2 w-14 h-14 rounded-full bg-gradient-to-br from-[#EC407A] to-[#C2185B] border-2 border-[#D4AF37] flex items-center justify-center z-10 shadow-lg">
+                        <svg class="w-7 h-7 text-white fill-current" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Open Button -->
+            <button onclick="openSurprise()"
+                class="mt-8 px-8 py-3.5 rounded-full bg-gradient-to-r from-[#EC407A] via-[#E91E63] to-[#D81B60] text-white font-semibold text-sm sm:text-base tracking-wide shadow-[0_10px_25px_rgba(233,30,99,0.35)] border border-[#D4AF37]/50 hover:scale-105 active:scale-95 transition-all cursor-pointer flex items-center gap-2">
+                <span>Buka Kejutan</span>
+                <span>✨</span>
+            </button>
+            <p class="text-[11px] text-[#880E4F]/70 mt-3 italic">
+                (Ketuk amplop atau tombol di atas ya)
+            </p>
+        </section>
+
+        <!-- SCREEN 2: Revealed Birthday Surprise Card -->
+        <section id="cardScreen" class="hidden w-full max-w-md mx-auto">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden text-center">
+
+                <!-- Delicate Floral Corner SVG Accents -->
+                <svg class="absolute top-0 left-0 w-20 h-20 text-[#F48FB1]/50 pointer-events-none" viewBox="0 0 100 100" fill="currentColor">
+                    <path d="M10,10 C30,10 40,25 40,40 C25,40 10,30 10,10 Z M25,5 C35,15 45,15 55,5 C50,20 40,30 25,25 Z M5,25 C15,35 15,45 5,55 C20,50 30,40 25,25 Z"/>
+                </svg>
+                <svg class="absolute bottom-0 right-0 w-20 h-20 text-[#F48FB1]/50 pointer-events-none rotate-180" viewBox="0 0 100 100" fill="currentColor">
+                    <path d="M10,10 C30,10 40,25 40,40 C25,40 10,30 10,10 Z M25,5 C35,15 45,15 55,5 C50,20 40,30 25,25 Z M5,25 C15,35 15,45 5,55 C20,50 30,40 25,25 Z"/>
+                </svg>
+
+                <!-- Small Tag Header -->
+                <div class="reveal-item mb-2">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-[#FCE4EC] border border-[#D4AF37]/50 text-[#AD1457] text-[11px] font-semibold tracking-widest uppercase">
+                        Surat Cinta dari Sahabat
+                    </span>
+                </div>
+
+                <!-- Main Greeting -->
+                <div class="reveal-item mb-5">
+                    <h2 class="font-script text-4xl sm:text-[42px] leading-tight text-[#C2185B] drop-shadow-sm">
+                        Barakallah lovv
+                    </h2>
+                    <p class="font-serif-elegant italic text-sm sm:text-base text-[#880E4F] mt-1">
+                        Untuk sahabatku yang cantik &amp; hebat 🤍
+                    </p>
+                </div>
+
+                <!-- Aesthetic Photo Frame with Easy Upload -->
+                <div class="reveal-item mb-6 relative group mx-auto w-56 h-64 sm:w-64 sm:h-72">
+                    <!-- Gold Decorative Inner Border Frame -->
+                    <div class="absolute -inset-2 rounded-2xl border border-[#D4AF37]/70 rotate-2 pointer-events-none"></div>
+                    <div class="relative w-full h-full rounded-2xl overflow-hidden shadow-lg border-4 border-white bg-[#FCE4EC]">
+                        <!-- Default Image (user can replace src directly with IMG20261208171924.jpg or upload via button) -->
+                        <img id="birthdayPhoto"
+                             src="IMG20261208171924.jpg"
+                             alt="Foto Teman Tersayang"
+                             class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                             onerror="this.onerror=null; this.src='https://placehold.co/400x480/FCE4EC/C2185B?text=Foto+Spesial+%E2%9D%A4%EF%B8%8F';">
+
+                        <!-- Subtle Upload Overlay Button -->
+                        <label for="photoUpload"
+                            class="absolute bottom-2 right-2 px-3 py-1.5 rounded-full bg-white/85 backdrop-blur-sm text-[#AD1457] text-[11px] font-semibold shadow-md border border-[#F8BBD0] cursor-pointer hover:bg-white transition-all flex items-center gap-1">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            Ganti Foto
+                        </label>
+                        <input id="photoUpload" type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
+                    </div>
+                </div>
+
+                <!-- Heartfelt Message Paragraphs -->
+                <div class="space-y-3 text-sm sm:text-[15px] leading-relaxed text-[#5D3A46] px-1">
+                    <p class="reveal-item">
+                        Halloww cantikk, Keren bangett sudah berjuang dan bertahan sampai dititik ini 🤗. Aku tahu, perjalanan ini nggak mudah. Ada banyak kekhawatiran, rasa takut, keraguan, dan lelah yang diam diam kamu lawan. Kamu HEBAT. Aku bangga sama kamuu. Lovvv uu 🌸
+                    </p>
+                    <p class="reveal-item font-medium text-[#880E4F]">
+                        Keep shining and growing, lovv 🌸🤍
+                    </p>
+                </div>
+                <!-- Aesthetic Song Lyrics Card -->
+                <div class="reveal-item mt-6 p-4 rounded-2xl bg-[#FFF5F8]/90 border border-[#D4AF37]/45 shadow-inner text-center">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="text-[11px] font-semibold uppercase tracking-widest text-[#AD1457] flex items-center gap-1.5">
+                            <span>🎶</span> Hari Itu
+                        </span>
+                        <div class="flex items-center gap-1.5">
+                            <label for="audioUpload"
+                                class="px-2.5 py-1 rounded-full bg-[#FCE4EC] text-[#AD1457] text-[10px] font-semibold border border-[#F8BBD0] cursor-pointer hover:bg-[#F8BBD0] transition-all">
+                                + Audio
+                            </label>
+                            <input id="audioUpload" type="file" accept="audio/*,video/*" class="hidden" onchange="handleAudioUpload(event)">
+                            <button type="button" onclick="toggleMusic()"
+                                class="px-3 py-1 rounded-full bg-gradient-to-r from-[#EC407A] to-[#D81B60] text-white text-[11px] font-semibold shadow-sm hover:scale-105 active:scale-95 transition-all cursor-pointer flex items-center gap-1">
+                                <span id="inlineMusicIcon">🎵</span>
+                                <span id="inlineMusicText">Putar Lagu</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="font-serif-elegant italic text-[13px] sm:text-sm leading-relaxed text-[#6D3B4B] space-y-0.5 mb-2">
+                        <p>Di manapun aku berada</p>
+                        <p>Sejauh apapun ku melangkah</p>
+                        <p>Rasa ini terukir dalam hidupku</p>
+                        <p>Ke manapun kita berlabuh</p>
+                        <p>Walau waktu berlalu</p>
+                        <p>Satu yang aku tahu pasti</p>
+                        <p class="font-semibold text-[#C2185B]">Hari ini milik kita</p>
+                        <p class="text-[#AD1457]/80">Ho-oh-oh-oh hm-hm-hm-hm</p>
+                    </div>
+
+                    <!-- Visualizer Mini Indikator Musik Aktif -->
+                    <div id="musicWave" class="hidden items-center justify-center gap-1 mt-2 h-4">
+                        <span class="w-1 h-2 bg-[#EC407A] rounded-full animate-pulse"></span>
+                        <span class="w-1 h-4 bg-[#D81B60] rounded-full animate-bounce"></span>
+                        <span class="w-1 h-3 bg-[#F06292] rounded-full animate-pulse"></span>
+                        <span class="w-1 h-4 bg-[#EC407A] rounded-full animate-bounce"></span>
+                        <span class="w-1 h-2 bg-[#D81B60] rounded-full animate-pulse"></span>
+                    </div>
+                </div>
+
+                <!-- Gold Divider -->
+                <div class="reveal-item flex items-center justify-center gap-3 my-5">
+                    <span class="h-[1px] w-12 bg-gradient-to-r from-transparent to-[#D4AF37]"></span>
+                    <span class="text-[#E91E63] text-sm">🌸</span>
+                    <span class="h-[1px] w-12 bg-gradient-to-l from-transparent to-[#D4AF37]"></span>
+                </div>
+
+                <!-- Signature -->
+                <div class="reveal-item mb-6">
+                    <p class="font-script text-2xl sm:text-3xl text-[#C2185B]">
+                        Selalu bangga punya teman sepertimu 🤍
+                    </p>
+                </div>
+
+                <!-- Replay / Close Button -->
+                <div class="reveal-item">
+                    <button onclick="replaySurprise()"
+                        class="px-6 py-2.5 rounded-full bg-[#FCE4EC] hover:bg-[#F8BBD0] text-[#AD1457] text-xs sm:text-sm font-semibold border border-[#D4AF37]/50 shadow-sm active:scale-95 transition-all cursor-pointer">
+                        ↺ Tutup Amplop &amp; Ulangi
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Hidden Audio Element for Custom Uploaded Sound -->
+    <audio id="customAudioPlayer" loop></audio>
+
+    <script>
+        /* =========================================================
+           1. AUDIO PLAYER & WEB AUDIO API FALLBACK
+        ========================================================= */
+        let isPlayingMusic = false;
+        let useCustomAudio = false;
+        let audioCtx = null;
+        let melodyInterval = null;
+        let noteIndex = 0;
+
+        // Melodi lembut bernuansa hangat & sentimental
+        const melodyNotes = [
+            { freq: 392.00, dur: 0.45 }, // G4
+            { freq: 440.00, dur: 0.45 }, // A4
+            { freq: 523.25, dur: 0.70 }, // C5
+            { freq: 493.88, dur: 0.45 }, // B4
+            { freq: 440.00, dur: 0.45 }, // A4
+            { freq: 392.00, dur: 0.80 }, // G4
+            { freq: 329.63, dur: 0.45 }, // E4
+            { freq: 392.00, dur: 0.45 }, // G4
+            { freq: 440.00, dur: 0.65 }, // A4
+            { freq: 392.00, dur: 0.45 }, // G4
+            { freq: 349.23, dur: 0.45 }, // F4
+            { freq: 329.63, dur: 0.80 }, // E4
+            { freq: 293.66, dur: 0.45 }, // D4
+            { freq: 329.63, dur: 0.45 }, // E4
+            { freq: 392.00, dur: 0.65 }, // G4
+            { freq: 523.25, dur: 0.90 }  // C5
+        ];
+
+        function handleAudioUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const player = document.getElementById('customAudioPlayer');
+            const objectUrl = URL.createObjectURL(file);
+            player.src = objectUrl;
+            useCustomAudio = true;
+
+            // Stop music box fallback if running and play the uploaded sound
+            if (melodyInterval) {
+                clearInterval(melodyInterval);
+                melodyInterval = null;
+            }
+            isPlayingMusic = false;
+            playMusicBox();
+        }
+
+        function initAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playTone(freq, duration) {
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime;
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+
+            const oscOver = audioCtx.createOscillator();
+            const gainOver = audioCtx.createGain();
+            oscOver.type = 'triangle';
+            oscOver.frequency.setValueAtTime(freq * 2, now);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.18, now + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + duration + 0.9);
+
+            gainOver.gain.setValueAtTime(0.001, now);
+            gainOver.gain.exponentialRampToValueAtTime(0.035, now + 0.03);
+            gainOver.gain.exponentialRampToValueAtTime(0.001, now + duration + 0.5);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            oscOver.connect(gainOver);
+            gainOver.connect(audioCtx.destination);
+
+            osc.start(now);
+            osc.stop(now + duration + 1.0);
+            oscOver.start(now);
+            oscOver.stop(now + duration + 0.6);
+        }
+
+        function playNextNote() {
+            if (!isPlayingMusic || useCustomAudio) return;
+            const note = melodyNotes[noteIndex];
+            playTone(note.freq, note.dur);
+            noteIndex = (noteIndex + 1) % melodyNotes.length;
+        }
+
+        function playMusicBox() {
+            try {
+                if (useCustomAudio) {
+                    const player = document.getElementById('customAudioPlayer');
+                    player.play().then(() => {
+                        isPlayingMusic = true;
+                        updateMusicButtonUI();
+                    }).catch(err => console.warn('Audio play error:', err));
+                    return;
+                }
+
+                initAudioContext();
+                if (isPlayingMusic) return;
+                isPlayingMusic = true;
+                updateMusicButtonUI();
+
+                playNextNote();
+                melodyInterval = setInterval(playNextNote, 520);
+            } catch (err) {
+                console.warn('Audio playback error:', err);
+            }
+        }
+
+        function stopMusicBox() {
+            try {
+                isPlayingMusic = false;
+                if (useCustomAudio) {
+                    const player = document.getElementById('customAudioPlayer');
+                    player.pause();
+                }
+                if (melodyInterval) {
+                    clearInterval(melodyInterval);
+                    melodyInterval = null;
+                }
+                updateMusicButtonUI();
+            } catch (err) {
+                console.warn('Audio pause error:', err);
+            }
+        }
+
+        function toggleMusic() {
+            if (isPlayingMusic) {
+                stopMusicBox();
+            } else {
+                playMusicBox();
+            }
+        }
+
+        function updateMusicButtonUI() {
+            const icon = document.getElementById('musicIcon');
+            const text = document.getElementById('musicText');
+            const inlineIcon = document.getElementById('inlineMusicIcon');
+            const inlineText = document.getElementById('inlineMusicText');
+            const wave = document.getElementById('musicWave');
+
+            if (isPlayingMusic) {
+                if (icon) icon.innerText = '⏸️';
+                if (text) text.innerText = 'Jeda Musik';
+                if (inlineIcon) inlineIcon.innerText = '⏸️';
+                if (inlineText) inlineText.innerText = 'Jeda Lagu';
+                if (wave) {
+                    wave.classList.remove('hidden');
+                    wave.classList.add('flex');
+                }
+            } else {
+                if (icon) icon.innerText = '🎵';
+                if (text) text.innerText = 'Putar Musik';
+                if (inlineIcon) inlineIcon.innerText = '🎵';
+                if (inlineText) inlineText.innerText = 'Putar Lagu';
+                if (wave) {
+                    wave.classList.add('hidden');
+                    wave.classList.remove('flex');
+                }
+            }
+        }
+
+        /* =========================================================
+           2. CONFETTI BURST ON ENVELOPE OPEN
+        ========================================================= */
+        function triggerConfettiBurst() {
+            const colors = ['#F48FB1', '#EC407A', '#FCE4EC', '#D4AF37', '#FFFFFF'];
+            const shapes = ['❤', '🌸', '✨', '●'];
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+
+            for (let i = 0; i < 36; i++) {
+                const conf = document.createElement('div');
+                conf.className = 'confetti select-none';
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = 90 + Math.random() * 190;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity - 40;
+                const rot = (Math.random() * 720 - 360) + 'deg';
+
+                conf.innerText = shapes[Math.floor(Math.random() * shapes.length)];
+                conf.style.left = centerX + 'px';
+                conf.style.top = centerY + 'px';
+                conf.style.color = colors[Math.floor(Math.random() * colors.length)];
+                conf.style.fontSize = (Math.random() * 12 + 12) + 'px';
+                conf.style.setProperty('--tx', `${tx}px`);
+                conf.style.setProperty('--ty', `${ty}px`);
+                conf.style.setProperty('--rot', rot);
+
+                document.body.appendChild(conf);
+                setTimeout(() => conf.remove(), 1900);
+            }
+        }
+
+        /* =========================================================
+           3. ENVELOPE OPEN & SEQUENTIAL CARD REVEAL
+        ========================================================= */
+        let isOpened = false;
+
+        function openSurprise() {
+            if (isOpened) return;
+            isOpened = true;
+
+            const wrapper = document.getElementById('envelopeWrapper');
+            const envelopeScreen = document.getElementById('envelopeScreen');
+            const cardScreen = document.getElementById('cardScreen');
+            const seal = document.getElementById('waxSeal');
+
+            // Hide seal and trigger flap animation
+            seal.style.opacity = '0';
+            seal.style.pointerEvents = 'none';
+            wrapper.classList.remove('float-slow');
+            wrapper.classList.add('open');
+
+            // Start confetti and music gently
+            triggerConfettiBurst();
+            if (!isPlayingMusic) {
+                playMusicBox();
+            }
+
+            // Transition to Card Screen
+            setTimeout(() => {
+                envelopeScreen.style.opacity = '0';
+                envelopeScreen.style.transform = 'scale(0.92)';
+            }, 950);
+
+            setTimeout(() => {
+                envelopeScreen.classList.add('hidden');
+                cardScreen.classList.remove('hidden');
+
+                // Sequentially fade in all elements inside the card
+                const items = cardScreen.querySelectorAll('.reveal-item');
+                items.forEach((item, index) => {
+                    setTimeout(() => {
+                        item.classList.add('visible');
+                    }, index * 220);
+                });
+            }, 1450);
+        }
+
+        function replaySurprise() {
+            isOpened = false;
+            const wrapper = document.getElementById('envelopeWrapper');
+            const envelopeScreen = document.getElementById('envelopeScreen');
+            const cardScreen = document.getElementById('cardScreen');
+            const seal = document.getElementById('waxSeal');
+
+            // Reset card items
+            cardScreen.querySelectorAll('.reveal-item').forEach(item => {
+                item.classList.remove('visible');
+            });
+
+            // Switch back to envelope
+            cardScreen.classList.add('hidden');
+            envelopeScreen.classList.remove('hidden');
+            wrapper.classList.remove('open');
+            wrapper.classList.add('float-slow');
+            seal.style.opacity = '1';
+            seal.style.pointerEvents = 'auto';
+
+            // Slight delay to fade envelope back in smoothly
+            requestAnimationFrame(() => {
+                envelopeScreen.style.opacity = '1';
+                envelopeScreen.style.transform = 'scale(1)';
+            });
+        }
+
+        /* =========================================================
+           4. PHOTO UPLOAD HANDLER (EASY LOCAL PREVIEW)
+        ========================================================= */
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('birthdayPhoto').src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        /* =========================================================
+           6. AMBIENT FALLING PETALS
+        ========================================================= */
+        function createAmbientPetals() {
+            const container = document.getElementById('petalsContainer');
+            if (!container) return;
+
+            const petalCount = 22;
+            const symbols = ['🌸', '✿', '❀', '🩷', '🤍'];
+
+            for (let i = 0; i < petalCount; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal select-none';
+                petal.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                petal.style.left = Math.random() * 100 + 'vw';
+                petal.style.fontSize = (Math.random() * 12 + 12) + 'px';
+                petal.style.animationDuration = (Math.random() * 6 + 7) + 's';
+                petal.style.animationDelay = (Math.random() * 8) + 's';
+                container.appendChild(petal);
+            }
+        }
+
+        // Initialize petals on page load
+        window.onload = function() {
+            createAmbientPetals();
+        };
+    </script>
+</body>
+</html>
